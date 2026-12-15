@@ -406,7 +406,7 @@ footer{padding:24px 10px 56px}
 // === PASTE YOUR FIREBASE WEB APP KEYS HERE (see SETUP.md) ===
 var FB_CONFIG={apiKey:"AIzaSyD3h9vHWpu1B73yJJoMi75zKIDV24m_tM0",authDomain:"loldump-f0657.firebaseapp.com",projectId:"loldump-f0657",appId:"1:89415124741:web:ed4b86a21dcf32790bd96c"};
 // === CLOUDINARY (free) - photos & videos are stored here so everyone can see them ===
-var CLD={cloud:"PASTE_CLOUD_NAME",preset:"PASTE_UPLOAD_PRESET"};
+var CLD={cloud:"folyiuvu",preset:"loldump"};
 (function(){
 var db,posts=[],pending=[],cat='all',q='',urls={},si=0,timer,order=[],curp=null,sh=false,D=null,A=null,uid='anon',isOwn=false,snap={},adm=false,cfg={},pg=1,PER=12,lbCC=null,lbMute=false,retProf=null;
 var $=function(i){return document.getElementById(i)};
@@ -734,7 +734,7 @@ postBtn.onclick=function(){if(cfg.lock&&!adm){toast('Uploads are paused by the a
   var now=Date.now(),c=$('caption').value.trim(),ttl=$('title').value.trim(),pm=me(),pn=pm?pm.name:'Anon';if(!pm){needProf();return}if(isBan()&&!adm){toast('You are blocked from posting');return}if(bad(c+' '+ttl)&&!adm){toast('Please remove blocked words');return}
   pending.forEach(function(f,i){var p={id:now+'-'+i,type:f.type.indexOf('video')===0?'video':'image',blob:f,name:f.name,caption:c,cat:$('postCat').value,title:ttl,by:uid,byName:pn,byAv:pm.av||'',byAdmin:adm,views:0,time:now+i};
     URL.revokeObjectURL(f._u);delete f._u;if(sh)upload(f,p);else{posts.push(p);save(p)}});
-  pending=[];$('title').value='';$('caption').value='';prev();pg=1;render();toast('Posted!');box.hidden=true;burst('🎉',innerWidth/2,innerHeight/2,24);burst('😂',innerWidth/2,innerHeight/2,14);
+  pending=[];$('title').value='';$('caption').value='';prev();pg=1;render();if(!sh)toast('Posted!');box.hidden=true;burst('🎉',innerWidth/2,innerHeight/2,24);burst('😂',innerWidth/2,innerHeight/2,14);
 };
 
 document.querySelectorAll('.category').forEach(function(b){b.onclick=function(){cat=b.dataset.category;pg=1;document.querySelectorAll('.category').forEach(function(x){x.classList.toggle('active',x===b)});render()}});
