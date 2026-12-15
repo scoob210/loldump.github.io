@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LOLDUMP</title>
-<meta name="claude:search" content="A black meme and video board called LOLDUMP. Visitors post memes, photos and videos with a caption and category, post with a title and caption from a separate upload window, like, react and comment on posts, see view counts, shuffle a random meme, moderators log in to an admin panel, sort the feed, browse a slideshow banner, a most viewed row, category filters, search and a full screen viewer. Posts are kept in the browser on this device. Layout resembles a small video hub or meme feed.">
+<meta name="claude:search" content="A black meme and video board called LOLDUMP. Visitors post memes, photos and videos with a caption and category, post with a title and caption from a separate upload window, like, react and comment on posts, see view counts, shuffle a random meme, moderators log in to an admin panel, sort the feed, browse a slideshow banner, a most viewed row, category filters, search and a full screen viewer. Posts are shared live between all visitors. Layout resembles a small video hub or meme feed.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap">
 <style>
 :root{--bg:#000;--card:#101010;--line:#262626;--text:#f4f4f4;--muted:#8d8d8d;--acc:#ffd60a;--red:#ffd60a;color-scheme:dark;
@@ -276,6 +276,45 @@ span.act{cursor:default}
 .sep{display:flex;align-items:center;gap:10px;color:var(--muted);margin:14px 0 8px}.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
 .amsg{min-height:1.4em;color:#ff6b6b;margin:6px 0}.anote{color:var(--muted);font-size:.85rem;margin:12px 0 0}
 .panel .post-btn{width:100%;margin-top:4px}.panel .post-btn:disabled{opacity:.5}
+
+/* ===== phone layout ===== */
+html,body{overflow-x:hidden;-webkit-text-size-adjust:100%}
+*{-webkit-tap-highlight-color:transparent}
+@media(max-width:720px){
+input,select,textarea{font-size:16px!important}
+.navbar{padding:8px 12px;gap:8px}
+.logo{font-size:1.4rem}
+.search{gap:6px;flex-wrap:nowrap}
+.search input{flex:1;min-width:0;padding:8px 14px}
+.post-btn,.login-btn{padding:7px 12px;white-space:nowrap}
+.container{padding:12px 10px 40px}
+.banner{min-height:210px;border-radius:14px}
+.banner-content{padding:34px 18px}
+.slide p{left:12px;bottom:28px;padding:4px 10px;max-width:calc(100% - 24px)}
+.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat b{font-size:1.2rem}.stat span{font-size:.7rem}
+.section-title h2{font-size:1.4rem;margin:24px 0 10px}
+.feature-grid,.post-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card .info{padding:8px 9px 10px}
+.card .who small{display:none}
+.brand-showcase{padding:28px 6px;margin:24px 0 6px}
+.categories{flex-wrap:nowrap;overflow-x:auto;gap:8px;padding-bottom:6px;margin-top:18px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.categories h3,.category{flex:none;white-space:nowrap}
+.tools{flex:none;margin-left:6px}
+#composer{width:94vw;padding:12px}
+.row input{min-width:100%}.row select,.row .post-btn{flex:1}
+.panel{padding:14px;border-radius:14px}
+.phead{gap:12px}.phead .av.big{width:68px;height:68px;font-size:1.6rem}
+.pgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.arow{flex-wrap:wrap}
+.pager{gap:6px}.pager button{min-width:40px;height:40px;padding:0 12px}
+#backToTop{width:40px;height:40px}
+#adminBtn{width:44px;height:44px}#adminBtn svg{width:34px;height:34px;padding:7px}
+.toast{max-width:90vw;text-align:center}
+footer{padding:24px 10px 56px}
+}
+@media(hover:none){.card:hover{transform:none}.card:hover .thumb img,.card:hover .thumb video{transform:none}}
+@media(max-width:380px){.feature-grid,.post-grid{gap:8px}.logo{font-size:1.2rem}.post-btn,.login-btn{padding:7px 9px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -288,7 +327,7 @@ span.act{cursor:default}
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
   <nav id="nav"><a href="#" class="active">Home</a><a href="#all">All</a><a href="#categories">Categories</a></nav>
   <div class="search">
-    <input type="search" id="searchInput" placeholder="Search posts, #tags, people..." aria-label="Search" autocomplete="off">
+    <input type="search" id="searchInput" placeholder="Search..." aria-label="Search" autocomplete="off">
     <button class="login-btn" id="loginBtn" hidden>Log in</button><button class="prof-btn" id="profBtn" aria-label="My profile"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button><button class="post-btn" id="openComposer">+ Post</button>
   </div>
 </header>
@@ -343,7 +382,6 @@ span.act{cursor:default}
     <span class="tools"><select id="sort" aria-label="Sort"><option value="new">Newest</option><option value="views">Most viewed</option><option value="laughs">Most liked</option></select><button class="rbtn" id="randomBtn">🎲 Random</button></span>
   </section>
 
-  <div class="tagrow" id="tagRow"></div>
 
   <section id="all">
     <div class="section-title"><h2 id="allTitle">Latest <span id="countText"></span></h2></div>
@@ -352,7 +390,7 @@ span.act{cursor:default}
   </section>
 </main>
 
-<footer><div class="footer-logo">LOL<span>DUMP.</span></div><p id="mode">© 2026 LOLDUMP. Posts are saved on this device only.</p></footer>
+<footer><div class="footer-logo">LOL<span>DUMP.</span></div><p id="mode">© 2026 LOLDUMP. Loading...</p></footer>
 
 <div id="lightbox" role="dialog" aria-modal="true"><button id="lightboxClose" aria-label="Close">✕</button><button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button><button class="lb-nav lb-next" id="lbNext" aria-label="Next"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div id="lightboxBody"></div></div>
 <button id="backToTop" title="Back to top" aria-label="Back to top">↑</button>
@@ -367,6 +405,8 @@ span.act{cursor:default}
 <script>
 // === PASTE YOUR FIREBASE WEB APP KEYS HERE (see SETUP.md) ===
 var FB_CONFIG={apiKey:"AIzaSyD3h9vHWpu1B73yJJoMi75zKIDV24m_tM0",authDomain:"loldump-f0657.firebaseapp.com",projectId:"loldump-f0657",appId:"1:89415124741:web:ed4b86a21dcf32790bd96c"};
+// === CLOUDINARY (free) - photos & videos are stored here so everyone can see them ===
+var CLD={cloud:"PASTE_CLOUD_NAME",preset:"PASTE_UPLOAD_PRESET"};
 (function(){
 var db,posts=[],pending=[],cat='all',q='',urls={},si=0,timer,order=[],curp=null,sh=false,D=null,A=null,uid='anon',isOwn=false,snap={},adm=false,cfg={},pg=1,PER=12,lbCC=null,lbMute=false,retProf=null;
 var $=function(i){return document.getElementById(i)};
@@ -400,14 +440,14 @@ function authInit(){
   if(typeof firebase==='undefined'||!FB_CONFIG.apiKey||FB_CONFIG.apiKey.indexOf('PASTE')===0)return;
   firebase.initializeApp(FB_CONFIG);fa=firebase.auth();fs=firebase.firestore();
   fa.onAuthStateChanged(function(u){fu=u;
-    if(!u){adm=false;authUI();return}
+    if(!u){adm=false;try{uid=localStorage.getItem('ld_uid')||'anon'}catch(e){}authUI();if(sh&&snap.posts)rebuild();return}
     uid=u.uid;
     fs.doc('users/'+u.uid).get().then(function(d){
       var p=d.exists?d.data():{name:(u.displayName||(u.email||'user').split('@')[0]).slice(0,20),av:u.photoURL||'',bio:'',joined:Date.now()};
       if(!d.exists)fs.doc('users/'+u.uid).set(p).catch(function(){});
       try{localStorage.setItem('ld_prof',JSON.stringify(p))}catch(e){}
       return fs.doc('admins/'+u.uid).get().then(function(a){adm=a.exists})
-    }).catch(function(){}).then(function(){paintProf();render()})})}
+    }).catch(function(){}).then(function(){paintProf();if(sh&&snap.posts)rebuild();else render()})})}
 function authView(){
   var P=$('profPanel');P.textContent='';P.style.maxWidth='400px';$('profModal').hidden=false;
   var x=h('button','act','✕ Close');x.style.float='right';x.onclick=function(){$('profModal').hidden=true};P.appendChild(x);
@@ -554,10 +594,13 @@ function rebuild(){
   render()}
 function listen(){['posts','views','reacts','comments','site'].forEach(function(c){D.collection(c).onSnapshot(function(s){snap[c]=s.docs.map(function(d){return d.data()});if(c==='site'){cfg=snap.site[0]||{};applyCfg();return}rebuild()},function(){toast('Could not load '+c)})})}
 function startShared(){
-  var C=window.claude;if(!C||!C.use)return Promise.resolve(false);
-  return Promise.all([C.use('db'),C.use('assets'),C.use('user')]).then(function(r){
-    if(!r[0])return false;D=r[0];A=r[1];var u=r[2];
-    return Promise.all([u&&u.id?u.id():null,u&&u.isOwner?u.isOwner():false]).then(function(v){uid=v[0]||('g'+Math.random().toString(36).slice(2,9));isOwn=!!v[1];sh=true;listen();return true})})}
+  if(!fs)return Promise.resolve(false);
+  D=fs;
+  A={upload:function(f){
+    if(!CLD.cloud||CLD.cloud.indexOf('PASTE')===0)return Promise.reject(new Error('Cloudinary keys are not added yet'));
+    var fd=new FormData();fd.append('file',f);fd.append('upload_preset',CLD.preset);
+    return fetch('https://api.cloudinary.com/v1_1/'+CLD.cloud+'/auto/upload',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(!j.secure_url)throw new Error((j.error&&j.error.message)||'upload failed');return{url:j.secure_url}})}};
+  sh=true;listen();return Promise.resolve(true)}
 function burst(em,x,y,n){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(var i=0;i<n;i++){var s=h('span','burst',em);s.style.cssText='left:'+x+'px;top:'+y+'px;--s:'+(18+Math.random()*24)+'px;--dx:'+((Math.random()-.5)*280)+'px;--dy:'+(-80-Math.random()*240)+'px;--r:'+((Math.random()-.5)*400)+'deg';document.body.appendChild(s);setTimeout(function(e){e.remove()},1200,s)}}
 
 function card(p,i){
@@ -579,7 +622,7 @@ function render(){
   var so=$('sort').value;if(so==='views')list.sort(function(a,b){return(b.views||0)-(a.views||0)});else if(so==='laughs')list.sort(function(a,b){return laughs(b)-laughs(a)});
   list.sort(function(a,b){return(b.pinned?1:0)-(a.pinned?1:0)});if(!$('lightbox').classList.contains('on'))order=list;
   $('countText').textContent=posts.length?'('+list.length+')':'';
-  $('allTitle').firstChild.nodeValue=q?'Results for "'+q+'" ':'Latest ';document.querySelector('.featured').hidden=!!q;document.querySelector('.brand-showcase').hidden=!!q;tagsFill();
+  $('allTitle').firstChild.nodeValue=q?'Results for "'+q+'" ':'Latest ';document.querySelector('.featured').hidden=!!q;document.querySelector('.brand-showcase').hidden=!!q;
   var tv=0,tr=0,tc=0;posts.forEach(function(p){tv+=p.views||0;tc+=(p.comments||[]).length;for(var k in p.react)tr+=p.react[k]});var sb=$('stats');sb.textContent='';[[posts.length,'Posts'],[tv,'Views'],[tr,'Reactions'],[tc,'Comments']].forEach(function(x){var d=h('div','stat');d.appendChild(h('b',null,String(x[0])));d.appendChild(h('span',null,x[1]));sb.appendChild(d)});
   var pages=Math.max(1,Math.ceil(list.length/PER));if(pg>pages)pg=pages;fill($('postGrid'),list.slice((pg-1)*PER,pg*PER),posts.length?'No matches. Try another category or search.':'Nothing here yet. Hit + Post and add the first meme.');pager(pages);
   var top=posts.filter(function(p){return p.views>0}).sort(function(a,b){return b.views-a.views}).slice(0,4);
@@ -587,9 +630,7 @@ function render(){
   slides(byTime.filter(function(p){return p.type==='image'}).slice(0,5));
 }
 function match(p){if(!q)return true;var t=((p.title||'')+' '+(p.caption||'')+' '+(p.byName||'')+' '+(CN[p.cat]||'')).toLowerCase();return q.split(/\s+/).every(function(w){return t.indexOf(w)>-1})}
-function tagsFill(){var el=$('tagRow'),m={};posts.forEach(function(p){((p.title||'')+' '+(p.caption||'')).split(/\s+/).forEach(function(w){if(w.length>1&&w.charAt(0)==='#'){w=w.replace(/[.,!?]+$/,'').toLowerCase();m[w]=(m[w]||0)+1}})});
-  el.textContent='';Object.keys(m).sort(function(a,b){return m[b]-m[a]}).slice(0,10).forEach(function(k){var b=h('button',q===k?'on':null,k);b.onclick=function(){var same=q===k;$('searchInput').value=same?'':k;q=same?'':k;pg=1;render();$('all').scrollIntoView()};el.appendChild(b)})}
-function capEl(c,t){var e=h('p',c);t.split(/(#[^\s#.,!?]+)/).forEach(function(x,i){if(i%2){var a=h('span','htag',x);a.onclick=function(ev){ev.stopPropagation();retProf=null;$('searchInput').value=x;q=x.toLowerCase();pg=1;closeLB();render();$('all').scrollIntoView()};e.appendChild(a)}else if(x)e.appendChild(document.createTextNode(x))});return e}
+function capEl(c,t){return h('p',c,t)}
 function pager(n){var el=$('pager');el.textContent='';if(n<2)return;
   function b(t,p,on,dis){var x=h('button',on?'on':null,t);if(dis)x.disabled=true;else x.onclick=function(){pg=p;render();$('all').scrollIntoView()};el.appendChild(x)}
   if(pg>1)b('Prev',pg-1);
@@ -710,7 +751,7 @@ $('profBtn').onclick=function(){profView()};$('profModal').onclick=function(e){i
 try{uid=localStorage.getItem('ld_uid')||(function(){var x='d'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem('ld_uid',x);return x})()}catch(e){}
 var tmo=new Promise(function(r){setTimeout(function(){r(false)},5000)});
 Promise.race([startShared().catch(function(){return false}),tmo]).then(function(ok){
-  if(ok){$('mode').textContent='Live mode: everyone who opens this page sees the same posts, likes and comments.';setTimeout(function(){$('loader').classList.add('off')},700);return}
+  if(ok){$('mode').textContent='Everyone who opens this site sees the same posts, likes and comments.';setTimeout(function(){$('loader').classList.add('off')},700);return}
   try{cfg=JSON.parse(localStorage.getItem('ld_cfg')||'{}')}catch(e){cfg={}}applyCfg();return openDB().then(function(d){db=d;if(!db)toast('Storage is off: posts vanish on refresh');return loadAll()}).then(function(a){posts=a;render();setTimeout(function(){$('loader').classList.add('off')},600)})});
 })();
 </script>
